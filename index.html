@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personality Assessment Tool</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 dark:from-slate-900 dark:via-slate-800 dark:to-indigo-900 py-8">
+    <div class="max-w-5xl mx-auto p-8">
+        <div class="bg-white/80 dark:bg-slate-900/80 backdrop-blur-sm rounded-3xl shadow-2xl border border-white/20 dark:border-slate-700/50">
+            
+            <header class="p-8 bg-gradient-to-r from-violet-600 via-purple-600 to-blue-600 rounded-t-3xl text-white">
+                <div class="flex items-center gap-4 mb-4">
+                    <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center">
+                        <span class="text-2xl">🎯</span>
+                    </div>
+                    <div>
+                        <h1 class="text-3xl font-bold">Personality Assessment Tool</h1>
+                        <p class="text-blue-100 text-lg">Discover positivity patterns through behavioral insights</p>
+                    </div>
+                </div>
+            </header>
+
+            <div class="p-8">
+                <div class="grid grid-cols-1 gap-6 md:grid-cols-3 mb-8">
+                    <label class="col-span-1 md:col-span-2">
+                        <div class="text-sm font-semibold mb-2 text-slate-700 dark:text-slate-300">Person's Name</div>
+                        <input 
+                            id="personName"
+                            type="text"
+                            placeholder="Enter person's name..." 
+                            class="w-full rounded-xl border-2 border-slate-200 dark:border-slate-600 p-3 bg-white/50 dark:bg-slate-800/50 focus:border-purple-400 focus:ring-2 focus:ring-purple-200 transition-all duration-200"
+                        />
+                    </label>
+
+                    <div class="col-span-1">
+                        <div class="bg-gradient-to-br from-teal-50 to-cyan-100 dark:from-teal-900/30 dark:to-cyan-800/30 p-4 rounded-xl border border-teal-200 dark:border-teal-700">
+                            <div class="text-sm font-semibold mb-2 text-teal-700 dark:text-teal-300">📋 Quick Tips</div>
+                            <ul class="text-xs text-teal-600 dark:text-teal-400 space-y-1">
+                                <li>• Answer honestly for accurate results</li>
+                                <li>• Use specific examples in comments</li>
+                                <li>• This is a guidance tool, not diagnosis</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <section class="space-y-6 mb-8">
+                    <h2 class="text-xl font-bold text-slate-800 dark:text-slate-200 mb-4 flex items-center gap-2">
+                        <span class="text-2xl">❓</span>
+                        Assessment Questions
+                    </h2>
+                    
+                    <div id="questionsContainer">
+                        </div>
+                </section>
+
+                <section class="mb-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-blue-900/20 dark:to-indigo-800/20 p-6 rounded-2xl border border-blue-200 dark:border-blue-700">
+                        <label class="block mb-3">
+                            <div class="font-semibold text-blue-700 dark:text-blue-300 flex items-center gap-2">
+                                <span class="text-xl">💭</span>
+                                Self-Reflection Comments
+                            </div>
+                            <div class="text-sm text-blue-600 dark:text-blue-400 mb-2">What does this person say about themselves?</div>
+                        </label>
+                        <textarea 
+                            id="selfComment"
+                            rows="5" 
+                            class="w-full rounded-xl border-2 border-blue-200 dark:border-blue-600 p-3 bg-white/70 dark:bg-slate-800/70 focus:border-blue-400 focus:ring-2 focus:ring-blue-200 transition-all duration-200" 
+                            placeholder="I feel optimistic about... I often think... I struggle with..."
+                        ></textarea>
+                    </div>
+                    
+                    <div class="bg-gradient-to-br from-purple-50 to-pink-100 dark:from-purple-900/20 dark:to-pink-800/20 p-6 rounded-2xl border border-purple-200 dark:border-purple-700">
+                        <label class="block mb-3">
+                            <div class="font-semibold text-purple-700 dark:text-purple-300 flex items-center gap-2">
+                                <span class="text-xl">👥</span>
+                                External Observations
+                            </div>
+                            <div class="text-sm text-purple-600 dark:text-purple-400 mb-2">What do others say about this person?</div>
+                        </label>
+                        <textarea 
+                            id="othersComment"
+                            rows="5" 
+                            class="w-full rounded-xl border-2 border-purple-200 dark:border-purple-600 p-3 bg-white/70 dark:bg-slate-800/70 focus:border-purple-400 focus:ring-2 focus:ring-purple-200 transition-all duration-200" 
+                            placeholder="They always... People notice they... Colleagues say..."
+                        ></textarea>
+                    </div>
+                </section>
+
+                <div class="flex flex-wrap gap-4 mb-8">
+                    <button 
+                        id="analyzeBtn"
+                        class="px-8 py-3 rounded-xl bg-gradient-to-r from-violet-500 to-purple-600 text-white font-semibold shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-200 flex items-center gap-2"
+                    >
+                        <span class="text-xl">🔍</span>
+                        Analyze Personality
+                    </button>
+                    
+                    <button 
+                        id="resetBtn"
+                        class="px-8 py-3 rounded-xl border-2 border-slate-300 dark:border-slate-600 bg-white/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 font-semibold hover:bg-slate-50 dark:hover:bg-slate-700 hover:scale-105 transition-all duration-200 flex items-center gap-2"
+                    >
+                        <span class="text-xl">🔄</span>
+                        Reset Form
+                    </button>
+                    
+                    <button 
+                        id="exportBtn"
+                        class="px-8 py-3 rounded-xl border-2 border-emerald-300 dark:border-emerald-600 bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 font-semibold disabled:opacity-40 disabled:cursor-not-allowed hover:bg-emerald-100 dark:hover:bg-emerald-800/40 hover:scale-105 transition-all duration-200 flex items-center gap-2"
+                        disabled
+                    >
+                        <span class="text-xl">📊</span>
+                        Export Results
+                    </button>
+                </div>
+
+                <div id="resultsSection" class="hidden">
+                    </div>
+
+                <footer class="mt-8 text-center text-sm text-slate-500 dark:text-slate-400 bg-gradient-to-r from-slate-100 to-slate-200 dark:from-slate-800 dark:to-slate-700 p-4 rounded-xl">
+                    <span class="flex items-center justify-center gap-2">
+                        <span>🎨</span>
+                        Enhanced personality assessment tool • Built with behavioral psychology insights
+                        <span>🧠</span>
+                    </span>
+                </footer>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
